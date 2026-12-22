@@ -1,0 +1,32 @@
+{
+  "appTitle": "Offline AI Studio",
+  "nav": {
+    "chat": "Chat",
+    "models": "Models",
+    "docs": "Docs",
+    "kb": "KB / RAG",
+    "studio": "Studio",
+    "agents": "Agents",
+    "device": "Device",
+    "privacy": "Privacy",
+    "settings": "Settings"
+  },
+  "actions": {
+    "newChat": "New Chat",
+    "commandPalette": "Command Palette",
+    "settings": "Settings & Preferences"
+  },
+  "settings": {
+    "title": "Settings, Themes & Accessibility",
+    "subtitle": "Personalize theme, accent color, font size, contrast, motion, language, and inspect local-only usage stats.",
+    "theme": "Theme",
+    "accent": "Accent color",
+    "fontSize": "Font size",
+    "highContrast": "High contrast mode",
+    "reducedMotion": "Reduced motion",
+    "language": "Language",
+    "usageStats": "Local-only Usage Statistics",
+    "onboarding": "First-Run Onboarding Wizard",
+    "reopenWizard": "Launch Onboarding Wizard"
+  }
+}
