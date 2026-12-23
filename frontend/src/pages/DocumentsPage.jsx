@@ -217,10 +217,10 @@ export default function DocumentsPage() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+      <section className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/20 text-blue-300">
+            <div className="grid size-11 place-items-center rounded-xl studio-accent-badge">
               <FileText size={22} />
             </div>
             <div>
@@ -235,7 +235,7 @@ export default function DocumentsPage() {
             type="button"
             onClick={handleExport}
             disabled={exporting || !content.trim()}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-xs font-medium text-white shadow-lg shadow-blue-950/40 hover:from-blue-500 hover:to-violet-500 disabled:opacity-45"
+            className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-xs font-medium text-white hover:bg-[var(--accent-hover)] disabled:opacity-45"
           >
             {exporting ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
             Export {docType.toUpperCase()}
@@ -293,7 +293,7 @@ export default function DocumentsPage() {
       </section>
 
       {!ready ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-2.5 text-xs text-amber-100">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-2.5 text-xs text-amber-100">
           <span className="flex items-center gap-2">
             <AlertTriangle size={14} className="text-amber-300" />
             Load a model to use AI generation and editing tools. Manual editing &amp; export still work offline.
@@ -306,7 +306,7 @@ export default function DocumentsPage() {
 
       {notice ? (
         <div
-          className={`flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 text-xs ${
+          className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-xs ${
             notice.type === 'error'
               ? 'border-rose-400/20 bg-rose-500/10 text-rose-200'
               : 'border-emerald-400/20 bg-emerald-500/10 text-emerald-200'
@@ -327,7 +327,7 @@ export default function DocumentsPage() {
       ) : null}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="flex flex-col gap-3 rounded-2xl border border-white/8 bg-slate-950/55 p-4 backdrop-blur-xl">
+        <section className="flex flex-col gap-3 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               1. Prompt or Source File
@@ -373,7 +373,7 @@ export default function DocumentsPage() {
                 type="button"
                 onClick={handleGenerateFromPrompt}
                 disabled={!ready}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white hover:from-blue-500 hover:to-violet-500 disabled:opacity-45"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)] disabled:opacity-45"
               >
                 <Sparkles size={13} /> Generate with Local AI
               </button>
@@ -425,7 +425,7 @@ export default function DocumentsPage() {
           </div>
         </section>
 
-        <section className="flex flex-col gap-3 rounded-2xl border border-white/8 bg-slate-950/55 p-4 backdrop-blur-xl">
+        <section className="flex flex-col gap-3 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               2. Preview &amp; Edit (Markdown)

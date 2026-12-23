@@ -181,10 +181,10 @@ export default function WorkflowsPage() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+      <section className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/20 text-blue-300">
+            <div className="grid size-11 place-items-center rounded-xl studio-accent-badge">
               <Workflow size={22} />
             </div>
             <div>
@@ -220,7 +220,7 @@ export default function WorkflowsPage() {
 
       {tab === 'tools' ? (
         <section className="grid gap-4 lg:grid-cols-[260px_1fr]">
-          <div className="space-y-1.5 rounded-2xl border border-white/8 bg-slate-950/55 p-4 backdrop-blur-xl">
+          <div className="space-y-1.5 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-4">
             {BUILT_IN_TOOLS.map((t) => (
               <button
                 key={t.id}
@@ -243,7 +243,7 @@ export default function WorkflowsPage() {
             ))}
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+          <div className="space-y-3 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
             <div>
               <h2 className="text-sm font-semibold text-white">{selectedTool.name}</h2>
               <p className="text-xs text-slate-400">{selectedTool.description}</p>
@@ -260,7 +260,7 @@ export default function WorkflowsPage() {
             <button
               type="button"
               onClick={() => runTool(false)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white"
             >
               <Play size={13} /> Run Tool
             </button>
@@ -284,7 +284,7 @@ export default function WorkflowsPage() {
       ) : tab === 'workflows' ? (
         <section className="space-y-4">
           <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
-            <aside className="space-y-2 rounded-2xl border border-white/8 bg-slate-950/55 p-4 backdrop-blur-xl">
+            <aside className="space-y-2 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-4">
               {allWorkflows.map((wf) => (
                 <div
                   key={wf.id}
@@ -335,7 +335,7 @@ export default function WorkflowsPage() {
               </form>
             </aside>
 
-            <div className="space-y-3 rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+            <div className="space-y-3 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
               <h2 className="text-sm font-semibold text-white">{selectedWf.name}</h2>
               <div className="flex flex-wrap gap-1.5">
                 {selectedWf.steps.map((s, idx) => (
@@ -367,7 +367,7 @@ export default function WorkflowsPage() {
                   type="button"
                   onClick={runWorkflow}
                   disabled={!wfInput.trim()}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white disabled:opacity-40"
                 >
                   <Play size={13} /> Run Workflow
                 </button>
@@ -390,7 +390,7 @@ export default function WorkflowsPage() {
           </div>
         </section>
       ) : (
-        <section className="space-y-3 rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+        <section className="space-y-3 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
           <h2 className="text-sm font-semibold text-white">Installed Plugins (Manifest v1)</h2>
           {pluginError ? <p className="text-xs text-amber-200">{pluginError}</p> : null}
           <div className="grid gap-3 md:grid-cols-3">
@@ -428,8 +428,8 @@ export default function WorkflowsPage() {
       )}
 
       {confirmToolRun ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-          <div className="w-full max-w-md rounded-2xl border border-amber-400/25 bg-slate-950 p-5 shadow-2xl">
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4" role="dialog" aria-modal="true">
+          <div className="w-full max-w-md rounded-xl border border-amber-400/25 bg-slate-950 p-5">
             <div className="mb-3 flex items-center gap-2 text-amber-200">
               <AlertTriangle size={18} />
               <h2 className="text-base font-semibold text-white">Confirm file access tool</h2>

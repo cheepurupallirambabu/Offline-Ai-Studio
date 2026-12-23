@@ -45,10 +45,10 @@ export default function ModelCard({
 
   return (
     <article
-      className={`flex flex-col justify-between rounded-2xl border p-4 backdrop-blur-xl transition ${
+      className={`flex flex-col justify-between rounded-xl border p-4 transition ${
         isActive
-          ? 'border-blue-400/40 bg-blue-500/[0.06] shadow-lg shadow-blue-950/30'
-          : 'border-white/8 bg-slate-950/55 hover:border-white/15'
+          ? 'border-blue-400/40 bg-blue-500/[0.06]'
+          : 'border-white/8 bg-[var(--bg-surface)] hover:border-white/15'
       }`}
     >
       <div>
@@ -112,7 +112,7 @@ export default function ModelCard({
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500 transition-all"
+                className="h-full rounded-full bg-[var(--accent)] transition-all"
                 style={{ width: `${pct !== null ? pct : 35}%` }}
               />
             </div>
@@ -159,7 +159,7 @@ export default function ModelCard({
                       ? 'Embedding models are loaded automatically during RAG indexing (Phase 9).'
                       : undefined
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1.5 text-xs font-medium text-white hover:from-blue-500 hover:to-violet-500 disabled:opacity-45"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--accent-hover)] disabled:opacity-45"
                 >
                   {isLoading ? <Loader2 size={12} className="animate-spin" /> : <Play size={12} />}
                   {isLoading ? 'Loading…' : 'Load'}

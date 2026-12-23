@@ -237,7 +237,7 @@ export default function ComfyInstallerPanel({ onComfyStarted, compact = false })
             ? 'border-emerald-400/25 bg-emerald-500/[0.04]'
             : item.recommended
               ? 'border-blue-400/25 bg-blue-500/[0.04]'
-              : 'border-white/10 bg-slate-900/50'
+              : 'border-white/10 bg-[var(--bg-elevated)]'
         }`}
       >
         <div className="space-y-1.5">
@@ -276,7 +276,7 @@ export default function ComfyInstallerPanel({ onComfyStarted, compact = false })
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500 transition-all"
+                  className="h-full rounded-full bg-[var(--accent)] transition-all"
                   style={{ width: `${pct}%` }}
                 />
               </div>
@@ -314,7 +314,7 @@ export default function ComfyInstallerPanel({ onComfyStarted, compact = false })
                   type="button"
                   onClick={() => setConfirmItem(item)}
                   disabled={busyDownload}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1.5 text-[11px] font-medium text-white hover:from-blue-500 hover:to-violet-500 disabled:opacity-45"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[var(--accent-hover)] disabled:opacity-45"
                 >
                   <Download size={12} /> Download ({item.sizeLabel})
                 </button>
@@ -336,9 +336,9 @@ export default function ComfyInstallerPanel({ onComfyStarted, compact = false })
 
   return (
     <section
-      className={`space-y-4 rounded-2xl border border-white/10 bg-slate-950/60 ${
+      className={`space-y-4 rounded-xl border border-white/10 bg-[var(--bg-surface)] ${
         compact ? 'p-4' : 'p-5'
-      } backdrop-blur-xl`}
+      }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -469,12 +469,12 @@ export default function ComfyInstallerPanel({ onComfyStarted, compact = false })
 
       {confirmItem ? (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="comfy-confirm-title"
         >
-          <div className="w-full max-w-md rounded-2xl border border-blue-400/25 bg-slate-950 p-5 shadow-2xl">
+          <div className="w-full max-w-md rounded-xl border border-blue-400/25 bg-slate-950 p-5">
             <h2 id="comfy-confirm-title" className="text-base font-semibold text-white">
               Confirm download?
             </h2>
@@ -533,7 +533,7 @@ export default function ComfyInstallerPanel({ onComfyStarted, compact = false })
                 <button
                   type="button"
                   onClick={() => handleConfirmDownload(confirmItem)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white hover:from-blue-500 hover:to-violet-500"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)]"
                 >
                   <Download size={13} /> Download ({confirmItem.sizeLabel})
                 </button>
@@ -545,11 +545,11 @@ export default function ComfyInstallerPanel({ onComfyStarted, compact = false })
 
       {deleteTarget ? (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-rose-400/25 bg-slate-950 p-5 shadow-2xl">
+          <div className="w-full max-w-sm rounded-xl border border-rose-400/25 bg-slate-950 p-5">
             <h2 className="mb-2 text-base font-semibold text-white">Delete downloaded file?</h2>
             <p className="mb-4 text-xs text-slate-300">
               Remove <strong className="font-mono text-white">{deleteTarget.filename}</strong> from local disk?

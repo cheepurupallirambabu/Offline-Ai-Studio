@@ -97,7 +97,7 @@ export default function CompareView() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+      <div className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
         <div className="mb-4 flex items-center gap-3">
           <div className="grid size-10 place-items-center rounded-xl bg-violet-500/10 text-violet-400">
             <Columns2 size={20} />
@@ -193,7 +193,7 @@ export default function CompareView() {
               type="button"
               onClick={handleCompare}
               disabled={!effA || !effB || !prompt.trim()}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white hover:from-blue-500 hover:to-violet-500 disabled:opacity-45"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)] disabled:opacity-45"
             >
               <Play size={13} />
               Compare Models
@@ -215,7 +215,7 @@ export default function CompareView() {
         ].map(({ label, res }) => (
           <div
             key={label}
-            className="min-h-[180px] rounded-2xl border border-white/8 bg-slate-950/55 p-4 backdrop-blur-xl"
+            className="min-h-[180px] rounded-xl border border-white/8 bg-[var(--bg-surface)] p-4"
           >
             <div className="mb-2 flex items-center justify-between gap-2 border-b border-white/8 pb-2">
               <span className="text-xs font-semibold text-white">

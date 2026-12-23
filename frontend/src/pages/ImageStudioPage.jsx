@@ -188,10 +188,10 @@ export default function ImageStudioPage({ onSendTextToChat }) {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+      <section className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/20 text-blue-300">
+            <div className="grid size-11 place-items-center rounded-xl studio-accent-badge">
               <ImageIcon size={22} />
             </div>
             <div>
@@ -230,7 +230,7 @@ export default function ImageStudioPage({ onSendTextToChat }) {
       </section>
 
       {tab === 'ocr' ? (
-        <section className="space-y-4 rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+        <section className="space-y-4 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-semibold text-white">OCR Image Text Extraction (Web Worker)</h2>
@@ -255,7 +255,7 @@ export default function ImageStudioPage({ onSendTextToChat }) {
                 type="button"
                 onClick={() => ocrFileRef.current?.click()}
                 disabled={Boolean(ocrProgress)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white disabled:opacity-45"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white disabled:opacity-45"
               >
                 <Upload size={13} /> Scan Image
               </button>
@@ -292,7 +292,7 @@ export default function ImageStudioPage({ onSendTextToChat }) {
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500"
+                  className="h-full rounded-full bg-[var(--accent)]"
                   style={{ width: `${Math.round((ocrProgress.progress || 0) * 100)}%` }}
                 />
               </div>
@@ -310,7 +310,7 @@ export default function ImageStudioPage({ onSendTextToChat }) {
                   type="button"
                   onClick={() => {
                     onSendTextToChat?.(`OCR extracted from ${ocrResult.filename}:\n\n${ocrResult.text}`);
-                    navigate('/');
+                    navigate('/chat');
                   }}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-500"
                 >
@@ -333,13 +333,13 @@ export default function ImageStudioPage({ onSendTextToChat }) {
       ) : (
         <div className="space-y-4">
           {device?.isMobile ? (
-            <div className="flex items-start gap-2.5 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] p-4 text-xs text-amber-100">
+            <div className="flex items-start gap-2.5 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] p-4 text-xs text-amber-100">
               <AlertTriangle size={16} className="mt-0.5 shrink-0 text-amber-300" />
               On-device image generation is not supported on mobile browsers yet. Desktop computers with ComfyUI
               can generate images locally (and share them over authenticated LAN mode in Phase 13).
             </div>
           ) : (
-            <section className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+            <section className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs">
                   <span
@@ -522,7 +522,7 @@ export default function ImageStudioPage({ onSendTextToChat }) {
                           ? 'Download a Stable Diffusion checkpoint (e.g. DreamShaper 8) first'
                           : undefined
                     }
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2 text-xs font-medium text-white disabled:opacity-45"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-5 py-2 text-xs font-medium text-white disabled:opacity-45"
                   >
                     <ImageIcon size={13} /> Generate Image
                   </button>
@@ -531,7 +531,7 @@ export default function ImageStudioPage({ onSendTextToChat }) {
             </section>
           )}
 
-          <section className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+          <section className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-white">Local Gallery ({filteredGallery.length})</h2>
               <input
@@ -548,7 +548,7 @@ export default function ImageStudioPage({ onSendTextToChat }) {
             ) : (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredGallery.map((item) => (
-                  <article key={item.id} className="overflow-hidden rounded-xl border border-white/10 bg-slate-900/60">
+                  <article key={item.id} className="overflow-hidden rounded-xl border border-white/10 bg-[var(--bg-elevated)]">
                     <img src={item.imageDataUrl} alt={item.prompt} className="aspect-square w-full object-cover" />
                     <div className="space-y-2 p-3 text-[11px]">
                       <p className="line-clamp-2 text-slate-200">{item.prompt}</p>

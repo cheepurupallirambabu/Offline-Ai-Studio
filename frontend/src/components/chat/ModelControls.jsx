@@ -26,7 +26,7 @@ export default function ModelControls({ open, onClose }) {
   };
 
   return (
-    <div className="mb-3 rounded-2xl border border-white/10 bg-slate-950/90 p-4 shadow-xl backdrop-blur-xl">
+    <div className="mb-3 rounded-xl border border-white/10 bg-[var(--bg-surface)] p-4">
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs font-semibold text-white">
           <SlidersHorizontal size={14} className="text-blue-400" />

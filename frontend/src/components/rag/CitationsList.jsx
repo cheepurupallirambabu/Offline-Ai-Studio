@@ -13,7 +13,7 @@ export default function CitationsList({ citations = [], hideFilename = false }) 
         {citations.map((c, idx) => (
           <div
             key={c.chunkId || `${c.filename}-${idx}`}
-            className="rounded-lg border border-white/8 bg-slate-950/60 p-2.5 text-[11px]"
+            className="rounded-lg border border-white/8 bg-[var(--bg-surface)] p-2.5 text-[11px]"
           >
             <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-slate-300">
               <span className="font-medium text-white">

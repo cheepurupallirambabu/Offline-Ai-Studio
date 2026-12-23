@@ -75,12 +75,12 @@ export default function PersonaManagerModal({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="persona-modal-title"
     >
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-slate-950 p-5 shadow-2xl">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-white/10 bg-slate-950 p-5">
         <div className="mb-4 flex items-center justify-between">
           <h2 id="persona-modal-title" className="text-base font-semibold text-white">
             Manage custom personas
@@ -167,7 +167,7 @@ export default function PersonaManagerModal({ open, onClose }) {
             ) : null}
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-1.5 text-xs font-medium text-white hover:from-blue-500 hover:to-violet-500"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-1.5 text-xs font-medium text-white hover:bg-[var(--accent-hover)]"
             >
               <Plus size={12} /> {editingId ? 'Update persona' : 'Create persona'}
             </button>

@@ -1,5 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@fontsource/nunito/400.css';
+import '@fontsource/nunito/600.css';
+import '@fontsource/nunito/700.css';
+import '@fontsource/nunito/800.css';
 import 'katex/dist/katex.min.css';
 import 'highlight.js/styles/github-dark.min.css';
 import ErrorBoundary from './components/layout/ErrorBoundary.jsx';

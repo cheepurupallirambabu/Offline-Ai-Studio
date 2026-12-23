@@ -39,7 +39,7 @@ export default function Composer({
   };
 
   return (
-    <div className="relative rounded-2xl border border-white/10 bg-slate-950/80 p-2.5 shadow-2xl shadow-black/40 backdrop-blur-xl">
+    <div className="studio-panel relative p-2.5">
       {codeMenuOpen ? (
         <div className="mb-2 flex flex-wrap items-center gap-1.5 border-b border-white/8 pb-2">
           <span className="mr-1 text-[11px] font-medium text-slate-500">Code assistant:</span>
@@ -196,7 +196,7 @@ export default function Composer({
             type="button"
             onClick={() => value.trim() && onSend(value)}
             disabled={disabled || !value.trim()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white shadow-lg shadow-blue-950/40 transition hover:from-blue-500 hover:to-violet-500 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white transition hover:bg-[var(--accent-hover)] disabled:opacity-40"
             aria-label="Send message"
           >
             <Send size={13} />

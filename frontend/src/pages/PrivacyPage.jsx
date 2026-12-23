@@ -84,7 +84,7 @@ export default function PrivacyPage() {
 
   return (
     <div className="space-y-5">
-      <section className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+      <section className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="grid size-11 place-items-center rounded-xl bg-emerald-500/15 text-emerald-300">
@@ -112,7 +112,7 @@ export default function PrivacyPage() {
       </section>
 
       <div className="grid gap-5 md:grid-cols-2">
-        <section className="space-y-3 rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+        <section className="space-y-3 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-white">Strict Offline Mode</h2>
             <button
@@ -150,7 +150,7 @@ export default function PrivacyPage() {
           </div>
         </section>
 
-        <section className="space-y-3 rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+        <section className="space-y-3 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
           <h2 className="text-sm font-semibold text-white">Local Data Inventory</h2>
           <div className="grid gap-2 text-xs text-slate-300 sm:grid-cols-2">
             <div className="rounded-xl border border-white/6 bg-white/[0.025] p-3">
@@ -187,7 +187,7 @@ export default function PrivacyPage() {
           </p>
         </section>
 
-        <section className="space-y-3 rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+        <section className="space-y-3 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-sm font-semibold text-white">
               <Lock size={15} className="text-violet-400" />
@@ -215,7 +215,7 @@ export default function PrivacyPage() {
             <button
               type="submit"
               disabled={newPin.length < 4}
-              className="rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white disabled:opacity-40"
+              className="rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white disabled:opacity-40"
             >
               {hasLock ? 'Update' : 'Enable'}
             </button>
@@ -273,7 +273,7 @@ export default function PrivacyPage() {
           ) : null}
         </section>
 
-        <section className="space-y-3 rounded-2xl border border-rose-400/20 bg-rose-500/[0.06] p-5">
+        <section className="space-y-3 rounded-xl border border-rose-400/20 bg-rose-500/[0.06] p-5">
           <div className="flex items-center gap-2 text-sm font-semibold text-rose-100">
             <AlertTriangle size={16} className="text-rose-300" />
             Danger Zone: Secure Wipe
@@ -296,11 +296,11 @@ export default function PrivacyPage() {
 
       {wipeModalOpen ? (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 grid place-items-center bg-black/75 p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-rose-400/30 bg-slate-950 p-5 shadow-2xl">
+          <div className="w-full max-w-sm rounded-xl border border-rose-400/30 bg-slate-950 p-5">
             <h2 className="mb-2 text-base font-semibold text-white">Confirm permanent wipe</h2>
             <p className="mb-3 text-xs text-slate-300">
               Type <strong className="font-mono text-rose-300">DELETE</strong> to permanently erase all local

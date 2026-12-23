@@ -13,12 +13,12 @@ export default function VoiceControlsModal({ open, onClose, voice }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="voice-modal-title"
     >
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/10 bg-slate-950 p-5 shadow-2xl">
+      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-white/10 bg-slate-950 p-5">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Volume2 size={18} className="text-blue-400" />
@@ -192,7 +192,7 @@ export default function VoiceControlsModal({ open, onClose, voice }) {
             <button
               type="button"
               onClick={() => voice.setHandsFree(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white"
             >
               <Mic size={13} /> Enable
             </button>

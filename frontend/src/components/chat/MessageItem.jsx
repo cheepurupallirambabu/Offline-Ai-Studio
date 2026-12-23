@@ -46,20 +46,20 @@ export default function MessageItem({
 
   return (
     <article
-      className={`group flex gap-3 rounded-2xl border px-4 py-3.5 transition ${
+      className={`group flex gap-3 rounded-xl border px-4 py-3.5 transition ${
         isUser
-          ? 'ml-auto max-w-[92%] border-blue-400/20 bg-gradient-to-br from-blue-600/20 to-violet-600/15 sm:max-w-[82%]'
-          : 'mr-auto w-full border-white/6 bg-slate-950/60 backdrop-blur-xl'
+          ? 'ml-auto max-w-[92%] border-[var(--accent-border)] bg-[var(--accent-soft)] sm:max-w-[82%]'
+          : 'studio-panel mr-auto w-full'
       }`}
     >
       <div
-        className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl ${
+        className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg border ${
           isUser
-            ? 'bg-blue-500/20 text-blue-300'
-            : 'bg-gradient-to-br from-violet-500/25 to-blue-500/20 text-violet-200'
+            ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
+            : 'border-white/10 bg-white/[0.04] text-slate-300'
         }`}
       >
-        {isUser ? <User size={15} /> : <Bot size={15} />}
+        {isUser ? <User size={14} /> : <Bot size={14} />}
       </div>
 
       <div className="min-w-0 flex-1">
@@ -128,8 +128,8 @@ export default function MessageItem({
         ) : (
           <>
             {message.thinking ? (
-              <details className="mb-2 rounded-xl border border-violet-400/15 bg-violet-500/[0.05] px-3 py-2 text-xs text-slate-300">
-                <summary className="cursor-pointer select-none text-[11px] font-medium text-violet-200">
+              <details className="mb-2 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2 text-xs text-slate-300">
+                <summary className="cursor-pointer select-none text-[11px] font-medium text-slate-400">
                   Reasoning process
                 </summary>
                 <p className="mt-1.5 whitespace-pre-wrap leading-relaxed text-slate-400">
@@ -141,14 +141,14 @@ export default function MessageItem({
               <MarkdownRenderer content={message.content} />
             ) : message.streaming ? (
               <div className="flex items-center gap-1.5 py-2 text-xs text-slate-400">
-                <span className="size-1.5 animate-bounce rounded-full bg-blue-400 [animation-delay:-0.2s]" />
-                <span className="size-1.5 animate-bounce rounded-full bg-violet-400 [animation-delay:-0.1s]" />
-                <span className="size-1.5 animate-bounce rounded-full bg-blue-400" />
+                <span className="size-1.5 animate-bounce rounded-full bg-[var(--accent)] [animation-delay:-0.2s]" />
+                <span className="size-1.5 animate-bounce rounded-full bg-[var(--accent)] opacity-70 [animation-delay:-0.1s]" />
+                <span className="size-1.5 animate-bounce rounded-full bg-[var(--accent)] opacity-45" />
                 <span className="ml-1">Thinking…</span>
               </div>
             ) : null}
             {message.streaming && message.content ? (
-              <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse rounded-sm bg-blue-400 align-middle" />
+              <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse rounded-sm bg-[var(--accent)] align-middle" />
             ) : null}
             {message.error ? (
               <p className="mt-2 rounded-xl border border-rose-400/20 bg-rose-500/10 p-2.5 text-xs text-rose-200">

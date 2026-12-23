@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useNavigate } from 'react-router-dom';
-import { Download, Menu, Search, ShieldCheck, Wifi, WifiOff } from 'lucide-react';
-import { useDevice } from './hooks/useDevice.js';
-import { useModels } from './hooks/useModels.js';
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useChat } from './hooks/useChat.js';
 import { useOnlineStatus } from './hooks/useOnlineStatus.js';
-import { usePwaInstall } from './hooks/usePwaInstall.js';
-import { useSecurity } from './hooks/useSecurity.js';
 import Sidebar from './components/layout/Sidebar.jsx';
+import SideRail from './components/layout/SideRail.jsx';
+import BottomNav from './components/layout/BottomNav.jsx';
+import InnerHeader from './components/layout/InnerHeader.jsx';
 import CommandPalette from './components/layout/CommandPalette.jsx';
 import OnboardingWizard from './components/onboarding/OnboardingWizard.jsx';
 import PersonaManagerModal from './components/chat/PersonaManagerModal.jsx';
 import ExportModal from './components/conversations/ExportModal.jsx';
 import BackupModal from './components/conversations/BackupModal.jsx';
 import AppLockScreen from './components/security/AppLockScreen.jsx';
+import HomePage from './pages/HomePage.jsx';
+import ExplorePage from './pages/ExplorePage.jsx';
+import ProfilePage from './pages/ProfilePage.jsx';
 import ChatPage from './pages/ChatPage.jsx';
 import ModelsPage from './pages/ModelsPage.jsx';
 import DocumentsPage from './pages/DocumentsPage.jsx';
@@ -24,14 +25,25 @@ import DevicePage from './pages/DevicePage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 
+const PAGE_TITLES = {
+  '/explore': 'Explore',
+  '/profile': 'Profile',
+  '/chat': 'Chat',
+  '/models': 'Models',
+  '/documents': 'Documents',
+  '/knowledge': 'Knowledge Base',
+  '/studio': 'Image Studio',
+  '/workflows': 'Workflows',
+  '/device': 'Device & LAN',
+  '/privacy': 'Privacy',
+  '/settings': 'Settings',
+};
+
 function AppShell() {
-  const { engineCapabilities } = useDevice();
-  const { activeModelId, modelState } = useModels();
   const { createNewConversation } = useChat();
   const isOnline = useOnlineStatus();
-  const { canInstall, promptInstall } = usePwaInstall();
-  const { strictOffline } = useSecurity();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -40,7 +52,7 @@ function AppShell() {
   const [exportTarget, setExportTarget] = useState(null);
   const [chatDraft, setChatDraft] = useState('');
 
-  // Global keyboard shortcuts: Ctrl+K (Command Palette), Ctrl+Shift+N (New Chat), Esc (close palette).
+  // Global keyboard shortcuts: Ctrl+K (Command Palette), Ctrl+Shift+N (New Chat), Esc (close overlays).
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -49,33 +61,21 @@ function AppShell() {
       } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'n') {
         e.preventDefault();
         createNewConversation({ guest: false });
-        navigate('/');
+        navigate('/chat');
       } else if (e.key === 'Escape') {
         setPaletteOpen(false);
+        setSidebarOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [createNewConversation, navigate]);
 
-  const executionMode =
-    engineCapabilities?.executionLocation === 'on-device'
-      ? 'On-device'
-      : engineCapabilities?.executionLocation === 'lan-host'
-        ? 'LAN Host (PC)'
-        : 'Local host';
-
-  const statusColor =
-    modelState === 'ready'
-      ? 'bg-emerald-400'
-      : modelState === 'loading'
-        ? 'bg-blue-400 animate-pulse'
-        : modelState === 'error'
-          ? 'bg-rose-400'
-          : 'bg-slate-500';
+  const isHome = location.pathname === '/';
+  const innerTitle = PAGE_TITLES[location.pathname] || 'Offline AI Studio';
 
   return (
-    <div className="flex min-h-screen w-full overflow-x-hidden">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#FFF9F7] text-[#43404F]">
       <Sidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -84,83 +84,32 @@ function AppShell() {
         onOpenBackup={() => setBackupModalOpen(true)}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-white/8 bg-slate-950/75 px-3 backdrop-blur-xl sm:px-5">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open sidebar"
-              className="rounded-xl p-2 text-slate-300 hover:bg-white/10 lg:hidden"
-            >
-              <Menu size={18} />
-            </button>
+      <SideRail onOpenMenu={() => setSidebarOpen(true)} />
 
-            <div className="flex min-w-0 items-center gap-2">
-              <span
-                className={`size-2 shrink-0 rounded-full ${statusColor}`}
-                title={`Model state: ${modelState}`}
-              />
-              <span className="truncate font-mono text-xs font-medium text-white">
-                {activeModelId || 'No model loaded'}
-              </span>
-              <span className="hidden rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-300 sm:inline">
-                {executionMode}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2 text-[11px]">
-            <button
-              type="button"
-              onClick={() => setPaletteOpen(true)}
-              aria-label="Open command palette (Ctrl+K)"
-              className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-slate-300 hover:bg-white/10 md:inline-flex"
-            >
-              <Search size={11} />
-              <span>Ctrl+K</span>
-            </button>
-
-            {canInstall ? (
-              <button
-                type="button"
-                onClick={promptInstall}
-                className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-2.5 py-1 font-medium text-white hover:from-blue-500 hover:to-violet-500"
-              >
-                <Download size={12} />
-                Install
-              </button>
-            ) : null}
-
-            <span
-              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 ${
-                isOnline
-                  ? 'border-blue-400/20 bg-blue-400/[0.07] text-blue-200'
-                  : 'border-amber-400/25 bg-amber-400/10 text-amber-200'
-              }`}
-              title={isOnline ? 'Network connected (inference stays local)' : 'Offline mode active'}
-            >
-              {isOnline ? <Wifi size={12} /> : <WifiOff size={12} />}
-              <span className="hidden sm:inline">{isOnline ? 'Online' : 'Offline'}</span>
-            </span>
-
-            <span className="hidden items-center gap-1 rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-2.5 py-1 text-emerald-300 sm:inline-flex">
-              <ShieldCheck size={12} />
-              {strictOffline ? 'Strict Offline' : 'Local-only'}
-            </span>
-          </div>
-        </header>
+      <div className="min-w-0 md:pl-[72px] lg:pl-[240px]">
+        {!isHome ? (
+          <InnerHeader title={innerTitle} onOpenMenu={() => setSidebarOpen(true)} />
+        ) : null}
 
         {!isOnline ? (
-          <div className="border-b border-amber-400/15 bg-amber-400/[0.06] px-4 py-1.5 text-center text-[11px] text-amber-100">
-            You are offline. Downloaded models, local chat history, and cached app shell continue working locally.
+          <div className="bg-[#FFD208] px-5 py-2 text-center text-sm font-bold text-[#43404F]">
+            You are offline. Local models, chat history, and documents continue working.
           </div>
         ) : null}
 
-        <main className="min-w-0 flex-1 px-3 py-3 sm:px-5 sm:py-4">
+        <main
+          className={
+            isHome
+              ? 'min-w-0'
+              : 'mx-auto min-w-0 max-w-[1200px] px-5 pt-4 pb-24 md:px-6 md:pt-6 md:pb-8 lg:px-8'
+          }
+        >
           <Routes>
+            <Route path="/" element={<HomePage onOpenMenu={() => setSidebarOpen(true)} />} />
+            <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/profile" element={<ProfilePage onOpenBackup={() => setBackupModalOpen(true)} />} />
             <Route
-              path="/"
+              path="/chat"
               element={
                 <ChatPage
                   draft={chatDraft}
@@ -183,6 +132,8 @@ function AppShell() {
           </Routes>
         </main>
       </div>
+
+      <BottomNav />
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <OnboardingWizard />

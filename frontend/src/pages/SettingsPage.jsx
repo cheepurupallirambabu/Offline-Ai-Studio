@@ -23,9 +23,9 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-5">
-      <section className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+      <section className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
         <div className="flex items-center gap-3">
-          <div className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/20 text-blue-300">
+          <div className="grid size-11 place-items-center rounded-xl studio-accent-badge">
             <Settings size={22} />
           </div>
           <div>
@@ -36,7 +36,7 @@ export default function SettingsPage() {
       </section>
 
       <div className="grid gap-5 md:grid-cols-2">
-        <section className="space-y-4 rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+        <section className="space-y-4 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
           <h2 className="inline-flex items-center gap-2 text-sm font-semibold text-white">
             <Palette size={16} className="text-violet-400" />
             {t('settings.theme')} &amp; Accessibility
@@ -122,7 +122,7 @@ export default function SettingsPage() {
           </div>
         </section>
 
-        <section className="space-y-4 rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+        <section className="space-y-4 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
           <h2 className="inline-flex items-center gap-2 text-sm font-semibold text-white">
             <BarChart3 size={16} className="text-emerald-400" />
             {t('settings.usageStats')}

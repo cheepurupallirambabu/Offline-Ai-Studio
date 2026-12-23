@@ -74,19 +74,19 @@ export default function OnboardingWizard() {
 
   return (
     <div
-      className="fixed inset-0 z-[95] grid place-items-center bg-black/75 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[95] grid place-items-center bg-black/75 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="onboarding-title"
     >
-      <div className="w-full max-w-md rounded-3xl border border-white/15 bg-slate-950 p-6 shadow-2xl">
+      <div className="studio-panel w-full max-w-md p-6">
         <div className="mb-4 flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-blue-500/25 to-violet-500/25 text-blue-300">
-              <Icon size={20} />
+            <div className="studio-accent-badge grid size-10 place-items-center rounded-lg">
+              <Icon size={18} />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-slate-500">
+              <p className="text-[11px] font-medium text-slate-400">
                 Step {step + 1} of {steps.length}
               </p>
               <h2 id="onboarding-title" className="text-base font-semibold text-white">
@@ -129,7 +129,7 @@ export default function OnboardingWizard() {
               <button
                 type="button"
                 onClick={() => setStep((s) => s + 1)}
-                className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white"
+                className="studio-btn-primary inline-flex items-center gap-1 px-4 py-2 text-xs font-medium"
               >
                 Next <ArrowRight size={13} />
               </button>
@@ -140,7 +140,7 @@ export default function OnboardingWizard() {
                   completeOnboarding();
                   navigate('/models');
                 }}
-                className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white"
+                className="studio-btn-primary inline-flex items-center gap-1 px-4 py-2 text-xs font-medium"
               >
                 Open Models <ArrowRight size={13} />
               </button>

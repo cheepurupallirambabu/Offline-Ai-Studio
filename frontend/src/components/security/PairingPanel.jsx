@@ -159,7 +159,7 @@ export default function PairingPanel() {
   };
 
   return (
-    <section className="space-y-4 rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+    <section className="space-y-4 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <Wifi size={18} className="text-blue-400" />
@@ -204,7 +204,7 @@ export default function PairingPanel() {
             <button
               type="button"
               onClick={handleGenerateQr}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1.5 text-[11px] font-medium text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[11px] font-medium text-white"
             >
               <QrCode size={12} /> Generate QR Token
             </button>

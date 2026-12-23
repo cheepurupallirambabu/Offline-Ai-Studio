@@ -15,7 +15,7 @@ export default function WebGpuNoticeBanner() {
   if (!shouldShow) return null;
 
   return (
-    <div className="mb-3 flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-amber-400/25 bg-amber-400/[0.07] p-4 text-xs text-amber-100">
+    <div className="mb-3 flex flex-wrap items-start justify-between gap-3 rounded-xl border border-amber-400/25 bg-amber-400/[0.07] p-4 text-xs text-amber-100">
       <div className="flex items-start gap-2.5">
         <AlertTriangle size={17} className="mt-0.5 shrink-0 text-amber-300" />
         <div className="space-y-1">

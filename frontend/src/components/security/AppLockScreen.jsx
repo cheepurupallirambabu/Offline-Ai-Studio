@@ -33,8 +33,8 @@ export default function AppLockScreen() {
 
   return (
     <div className="fixed inset-0 z-[100] grid place-items-center bg-[#060911]/95 p-4 backdrop-blur-2xl">
-      <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-slate-950/90 p-7 text-center shadow-2xl">
-        <div className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-blue-500/20 to-violet-500/20 text-blue-300">
+      <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-[var(--bg-surface)] p-7 text-center">
+        <div className="mx-auto mb-4 grid size-14 place-items-center rounded-xl studio-accent-badge">
           <Lock size={26} />
         </div>
         <h1 className="mb-1 text-lg font-semibold text-white">Offline AI Studio Locked</h1>
@@ -55,7 +55,7 @@ export default function AppLockScreen() {
           <button
             type="submit"
             disabled={!pin}
-            className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 py-2.5 text-xs font-medium text-white hover:from-blue-500 hover:to-violet-500 disabled:opacity-45"
+            className="w-full rounded-xl bg-[var(--accent)] py-2.5 text-xs font-medium text-white hover:bg-[var(--accent-hover)] disabled:opacity-45"
           >
             Unlock
           </button>

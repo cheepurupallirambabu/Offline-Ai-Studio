@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, Cpu, Sparkles, Square, Trash2 } from 'lucide-react';
+import { AlertTriangle, Cpu, Square, Terminal, Trash2 } from 'lucide-react';
 import { useChat } from '../hooks/useChat.js';
 import { useModels } from '../hooks/useModels.js';
 import { useVoice } from '../hooks/useVoice.js';
@@ -86,14 +86,14 @@ export default function ChatPage({ draft, setDraft, onOpenExport }) {
   const ready = Boolean(activeModelId && modelState === 'ready');
 
   return (
-    <div className="flex h-[calc(100vh-4.25rem)] flex-col">
+    <div className="flex h-[calc(100dvh-10.5rem)] min-h-[380px] flex-col md:h-[calc(100dvh-6.75rem)]">
       <WebGpuNoticeBanner />
       {!ready ? (
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-2.5 text-xs text-amber-100">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-2.5 text-xs text-amber-100">
           <div className="flex items-center gap-2">
             <AlertTriangle size={15} className="shrink-0 text-amber-300" />
             <span>
-              No model is loaded yet. Pick an installed model in the sidebar or open Models to load/download one.
+              No model is loaded yet. Pick an installed model in the menu or open Models to load/download one.
             </span>
           </div>
           <Link
@@ -107,7 +107,7 @@ export default function ChatPage({ draft, setDraft, onOpenExport }) {
       ) : null}
 
       {voice.voiceError ? (
-        <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-2 text-xs text-amber-100">
+        <div className="mb-3 flex items-center justify-between gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-2 text-xs text-amber-100">
           <span>{voice.voiceError}</span>
           <button
             type="button"
@@ -120,7 +120,7 @@ export default function ChatPage({ draft, setDraft, onOpenExport }) {
       ) : null}
 
       {voice.handsFree ? (
-        <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-2 text-xs text-emerald-200">
+        <div className="mb-3 flex items-center justify-between gap-3 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-2 text-xs text-emerald-200">
           <span>Hands-free voice mode active — assistant replies will be read aloud automatically.</span>
           <button
             type="button"
@@ -133,7 +133,7 @@ export default function ChatPage({ draft, setDraft, onOpenExport }) {
       ) : null}
 
       {streamError ? (
-        <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-rose-400/20 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200">
+        <div className="mb-3 flex items-center justify-between gap-3 rounded-xl border border-rose-400/20 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200">
           <span>{streamError}</span>
           <button
             type="button"
@@ -148,23 +148,23 @@ export default function ChatPage({ draft, setDraft, onOpenExport }) {
       <div className="flex-1 overflow-y-auto pr-1">
         {messages.length === 0 ? (
           <div className="mx-auto flex h-full max-w-2xl flex-col items-center justify-center px-2 py-8 text-center">
-            <div className="mb-4 grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-blue-500/25 to-violet-500/25 text-blue-300 shadow-lg shadow-blue-950/30">
-              <Sparkles size={26} />
+            <div className="studio-accent-badge mb-4 grid size-11 place-items-center rounded-xl">
+              <Terminal size={20} />
             </div>
-            <h1 className="mb-2 text-2xl font-semibold tracking-tight text-white">
-              Welcome to Offline AI Studio
+            <h1 className="mb-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+              Offline AI Studio
             </h1>
             <p className="mb-6 max-w-md text-sm text-slate-400">
-              Private local inference with streaming responses, Markdown, KaTeX math, syntax highlighting, and{' '}
+              Local inference with streaming chat, Markdown, KaTeX, code highlighting, and{' '}
               <span className="text-slate-200">{activePersona.name}</span> persona active.
             </p>
-            <div className="grid w-full gap-2.5 sm:grid-cols-2">
+            <div className="grid w-full gap-2 sm:grid-cols-2">
               {STARTER_PROMPTS.map((starter) => (
                 <button
                   key={starter}
                   type="button"
                   onClick={() => setDraft(starter)}
-                  className="rounded-2xl border border-white/8 bg-white/[0.03] p-3.5 text-left text-xs leading-relaxed text-slate-300 transition hover:border-blue-400/30 hover:bg-white/[0.06] hover:text-white"
+                  className="studio-panel p-3.5 text-left text-xs leading-relaxed text-slate-300 transition hover:border-[var(--accent-border)] hover:text-white"
                 >
                   {starter}
                 </button>

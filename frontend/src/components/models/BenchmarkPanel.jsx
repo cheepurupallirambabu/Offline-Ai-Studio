@@ -61,7 +61,7 @@ export default function BenchmarkPanel() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+      <div className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
         <div className="mb-4 flex items-center gap-3">
           <div className="grid size-10 place-items-center rounded-xl bg-blue-500/10 text-blue-400">
             <Gauge size={20} />
@@ -128,7 +128,7 @@ export default function BenchmarkPanel() {
                 type="button"
                 onClick={handleRun}
                 disabled={!engine || !effectiveId}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2.5 text-sm font-medium text-white hover:from-blue-500 hover:to-violet-500 disabled:opacity-45"
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white hover:bg-[var(--accent-hover)] disabled:opacity-45"
               >
                 <Play size={14} />
                 Run Benchmark
@@ -156,7 +156,7 @@ export default function BenchmarkPanel() {
         ) : null}
       </div>
 
-      <div className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+      <div className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h3 className="text-sm font-semibold text-white">Stored benchmark history</h3>
           {benchmarks.length > 0 ? (

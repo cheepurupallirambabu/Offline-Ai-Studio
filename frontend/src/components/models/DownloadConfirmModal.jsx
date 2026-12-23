@@ -19,12 +19,12 @@ export default function DownloadConfirmModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="download-confirm-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-slate-950 p-5 shadow-2xl">
+      <div className="w-full max-w-md rounded-xl border border-white/10 bg-slate-950 p-5">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="grid size-9 place-items-center rounded-xl bg-blue-500/15 text-blue-400">
@@ -105,7 +105,7 @@ export default function DownloadConfirmModal({
           <button
             type="button"
             onClick={() => onConfirm(model)}
-            className="rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white hover:from-blue-500 hover:to-violet-500"
+            className="rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)]"
           >
             {action === 'update' ? 'Confirm & Update' : 'Confirm & Download'}
           </button>

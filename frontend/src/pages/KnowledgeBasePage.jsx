@@ -281,10 +281,10 @@ export default function KnowledgeBasePage() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+      <section className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/20 text-blue-300">
+            <div className="grid size-11 place-items-center rounded-xl studio-accent-badge">
               <BookOpen size={22} />
             </div>
             <div>
@@ -326,7 +326,7 @@ export default function KnowledgeBasePage() {
               <button
                 type="button"
                 onClick={() => setConfirmEmbedModel(defaultEmbedCandidate)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1.5 text-[11px] font-medium text-white hover:from-blue-500 hover:to-violet-500"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[var(--accent-hover)]"
               >
                 <Download size={12} />
                 Install {defaultEmbedCandidate.id} ({defaultEmbedCandidate.sizeLabel})
@@ -338,7 +338,7 @@ export default function KnowledgeBasePage() {
 
       {notice ? (
         <div
-          className={`rounded-2xl border px-4 py-2.5 text-xs ${
+          className={`rounded-xl border px-4 py-2.5 text-xs ${
             notice.type === 'error'
               ? 'border-rose-400/20 bg-rose-500/10 text-rose-200'
               : 'border-emerald-400/20 bg-emerald-500/10 text-emerald-200'
@@ -349,7 +349,7 @@ export default function KnowledgeBasePage() {
       ) : null}
 
       <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
-        <aside className="space-y-3 rounded-2xl border border-white/8 bg-slate-950/55 p-4 backdrop-blur-xl">
+        <aside className="space-y-3 rounded-xl border border-white/8 bg-[var(--bg-surface)] p-4">
           <form onSubmit={handleCreate} className="flex gap-1.5">
             <input
               type="text"
@@ -362,7 +362,7 @@ export default function KnowledgeBasePage() {
               type="submit"
               disabled={!newName.trim()}
               aria-label="Create collection"
-              className="grid place-items-center rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-2.5 text-white disabled:opacity-40"
+              className="grid place-items-center rounded-xl bg-[var(--accent)] px-2.5 text-white disabled:opacity-40"
             >
               <FolderPlus size={15} />
             </button>
@@ -433,12 +433,12 @@ export default function KnowledgeBasePage() {
 
         <section className="space-y-4">
           {!selectedCollection ? (
-            <div className="rounded-2xl border border-white/8 bg-slate-950/55 p-8 text-center text-xs text-slate-400">
+            <div className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-8 text-center text-xs text-slate-400">
               Select or create a collection on the left to upload and index local documents.
             </div>
           ) : (
             <>
-              <div className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+              <div className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h2 className="text-sm font-semibold text-white">{selectedCollection.name}</h2>
@@ -450,7 +450,7 @@ export default function KnowledgeBasePage() {
                     type="button"
                     onClick={() => fileRef.current?.click()}
                     disabled={Boolean(indexing)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-medium text-white hover:from-blue-500 hover:to-violet-500 disabled:opacity-45"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)] disabled:opacity-45"
                   >
                     <FileUp size={14} /> Upload Document
                   </button>
@@ -522,7 +522,7 @@ export default function KnowledgeBasePage() {
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500 transition-all"
+                        className="h-full rounded-full bg-[var(--accent)] transition-all"
                         style={{ width: `${Math.round((indexing.progress || 0) * 100)}%` }}
                       />
                     </div>
@@ -562,7 +562,7 @@ export default function KnowledgeBasePage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+              <div className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
                 <h3 className="mb-2 text-xs font-semibold text-white">Test retrieval &amp; citations</h3>
                 <form onSubmit={handleTestQuery} className="flex gap-2">
                   <input
@@ -586,7 +586,7 @@ export default function KnowledgeBasePage() {
                     </p>
                   ) : (
                     <div className="mt-3 space-y-3">
-                      <div className="rounded-xl border border-white/10 bg-slate-900/60 p-3.5 text-xs text-slate-200">
+                      <div className="rounded-xl border border-white/10 bg-[var(--bg-elevated)] p-3.5 text-xs text-slate-200">
                         <div className="mb-2 flex items-center justify-between gap-2 text-[11px] text-slate-400">
                           <span className="font-medium text-blue-200">
                             AI Answer{activeModelId ? ` · ${activeModelId}` : ''}

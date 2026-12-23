@@ -78,10 +78,10 @@ export default function ModelsPage() {
   return (
     <div className="space-y-5">
       <WebGpuNoticeBanner />
-      <section className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 shadow-2xl shadow-black/20 backdrop-blur-xl">
+      <section className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/20 text-blue-300">
+            <div className="grid size-11 place-items-center rounded-xl studio-accent-badge">
               <Cpu size={22} />
             </div>
             <div>
@@ -167,7 +167,7 @@ export default function ModelsPage() {
       </section>
 
       {activeEngineType === 'lan' ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] p-4 text-xs text-amber-100">
+        <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] p-4 text-xs text-amber-100">
           <AlertTriangle size={16} className="mt-0.5 shrink-0 text-amber-300" />
           LAN host mode is disabled until pairing and explicit approval are implemented in Phase 13. Switch to
           Ollama or WebLLM on the Device tab to manage local models.
@@ -175,7 +175,7 @@ export default function ModelsPage() {
       ) : null}
 
       {listError || modelError ? (
-        <div className="flex items-start justify-between gap-3 rounded-2xl border border-rose-400/20 bg-rose-500/10 p-4 text-xs text-rose-200">
+        <div className="flex items-start justify-between gap-3 rounded-xl border border-rose-400/20 bg-rose-500/10 p-4 text-xs text-rose-200">
           <div className="flex items-start gap-2.5">
             <AlertTriangle size={16} className="mt-0.5 shrink-0" />
             <span>{modelError || listError}</span>
@@ -280,11 +280,11 @@ export default function ModelsPage() {
 
       {deleteTarget ? (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-rose-400/25 bg-slate-950 p-5 shadow-2xl">
+          <div className="w-full max-w-sm rounded-xl border border-rose-400/25 bg-slate-950 p-5">
             <h2 className="mb-2 text-base font-semibold text-white">Delete local model?</h2>
             <p className="mb-4 text-xs text-slate-300">
               Remove <strong className="font-mono text-white">{deleteTarget.id}</strong> from local storage?

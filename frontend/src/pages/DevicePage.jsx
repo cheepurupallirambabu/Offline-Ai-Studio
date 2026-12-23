@@ -83,7 +83,7 @@ export default function DevicePage() {
 
   if (detectError) {
     return (
-      <div className="mx-auto max-w-md rounded-2xl border border-rose-400/20 bg-rose-500/10 p-6 text-center">
+      <div className="mx-auto max-w-md rounded-xl border border-rose-400/20 bg-rose-500/10 p-6 text-center">
         <p className="mb-3 text-sm text-rose-200">{detectError}</p>
         <button
           type="button"
@@ -159,7 +159,7 @@ export default function DevicePage() {
             <button
               type="button"
               onClick={promptInstall}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:from-blue-500 hover:to-violet-500"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)]"
             >
               <Download size={14} />
               Install App
@@ -185,7 +185,7 @@ export default function DevicePage() {
       </div>
 
       {device.compatibility?.issues?.length > 0 ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] p-4 text-sm text-amber-100">
+        <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] p-4 text-sm text-amber-100">
           <AlertTriangle className="mt-0.5 shrink-0 text-amber-300" size={18} />
           <div className="space-y-1">
             <p className="font-medium text-amber-200">Compatibility notices</p>
@@ -199,7 +199,7 @@ export default function DevicePage() {
       ) : null}
 
       <section className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <div className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 shadow-2xl shadow-black/20 backdrop-blur-xl">
+        <div className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
           <div className="mb-5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="grid size-11 place-items-center rounded-xl bg-blue-500/10 text-blue-400">
@@ -249,7 +249,7 @@ export default function DevicePage() {
           </div>
         </div>
 
-        <aside className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 shadow-2xl shadow-black/20 backdrop-blur-xl">
+        <aside className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
           <div className="mb-5 flex items-center gap-3">
             <div className="grid size-11 place-items-center rounded-xl bg-violet-500/10 text-violet-400">
               <Cpu size={22} />
@@ -350,7 +350,7 @@ export default function DevicePage() {
       </section>
 
       <section className="grid gap-5 md:grid-cols-2">
-        <div className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+        <div className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-white">
               <ShieldAlert size={16} className="text-violet-400" />
@@ -389,7 +389,7 @@ export default function DevicePage() {
           ))}
         </div>
 
-        <div className="rounded-2xl border border-white/8 bg-slate-950/55 p-5 backdrop-blur-xl">
+        <div className="rounded-xl border border-white/8 bg-[var(--bg-surface)] p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-white">
               <HardDrive size={16} className="text-blue-400" />

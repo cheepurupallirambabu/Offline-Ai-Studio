@@ -30,7 +30,7 @@ export default function CommandPalette({ open, onClose }) {
 
   const actions = useMemo(
     () => [
-      { id: 'chat', label: t('nav.chat'), icon: MessageSquareText, run: () => navigate('/') },
+      { id: 'chat', label: t('nav.chat'), icon: MessageSquareText, run: () => navigate('/chat') },
       { id: 'models', label: t('nav.models'), icon: Cpu, run: () => navigate('/models') },
       { id: 'docs', label: t('nav.docs'), icon: FileText, run: () => navigate('/documents') },
       { id: 'kb', label: t('nav.kb'), icon: BookOpen, run: () => navigate('/knowledge') },
@@ -45,7 +45,7 @@ export default function CommandPalette({ open, onClose }) {
         icon: MessageSquarePlus,
         run: () => {
           createNewConversation({ guest: false });
-          navigate('/');
+          navigate('/chat');
         },
       },
       {
@@ -54,7 +54,7 @@ export default function CommandPalette({ open, onClose }) {
         icon: Ghost,
         run: () => {
           createNewConversation({ guest: true });
-          navigate('/');
+          navigate('/chat');
         },
       },
       {
@@ -75,14 +75,14 @@ export default function CommandPalette({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-start justify-center bg-black/65 px-4 pt-20 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-start justify-center bg-black/65 px-4 pt-20"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/15 bg-slate-950 shadow-2xl"
+        className="w-full max-w-lg overflow-hidden rounded-xl border border-white/15 bg-slate-950"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2.5 border-b border-white/10 px-4 py-3">
